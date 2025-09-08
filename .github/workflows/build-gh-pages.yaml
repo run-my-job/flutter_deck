@@ -1,14 +1,10 @@
 name: Build the example and docs website
 
-on:
-  push:
-    branches:
-      - main
-
+on: push
 jobs:
   build_demo:
     name: Build flutter_deck demo presentation
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     defaults:
       run:
@@ -42,7 +38,7 @@ jobs:
   build_docs:
     name: Build flutter_deck docs website
     needs: build_demo
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     defaults:
       run:
@@ -75,7 +71,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build_docs
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     permissions:
       pages: write
